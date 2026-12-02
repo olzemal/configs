@@ -33,6 +33,7 @@
         netbird = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).netbird;
         opencode = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).opencode;
         codex = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).codex;
+        omp = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).omp;
         element-desktop = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).element-desktop;
         gopls = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).gopls;
       })
@@ -106,7 +107,10 @@
                     fpv.enable = true;
                     vcv-rack.enable = true;
                   };
-                  ai.opencode.enable = true;
+                  ai = {
+                    opencode.enable = true;
+                    omp.enable = true;
+                  };
                 };
               };
               work = {
@@ -133,6 +137,7 @@
                   ai = {
                     opencode.enable = true;
                     codex.enable = true;
+                    omp.enable = true;
                   };
                 };
               };
@@ -157,6 +162,7 @@
         ./nixos-modules
       ];
 
+      home-manager.extraSpecialArgs = { inherit inputs; };
       home-manager.sharedModules = [
         ./home-manager-modules
       ];
