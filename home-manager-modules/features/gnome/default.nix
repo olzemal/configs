@@ -232,18 +232,20 @@ with lib.hm.gvariant;
        };
       "org/gnome/shell/extensions/blur-my-shell" = {
         appfolder-blur = false;
-        brightness = 0.69999999999999996;
+        brightness = 0.6;
         color-and-noise = false;
         hacks-level = 0;
-        noise-amount = 0.0;
-        noise-lightness = 0.0;
-        overview-brightness = 1.0;
-        overview-customize = false;
-        overview-sigma = 8;
-        panel-static-blur = true;
-        panel-unblur-in-overview = true;
         sigma = 6;
+        settings-version = 2;
       };
+
+      "org/gnome/shell/extensions/blur-my-shell/panel" = {
+        brightness = 0.6;
+        sigma = 25;
+        static-blur = false;
+        unblur-in-overview = true;
+      };
+
       "org/gnome/shell/extensions/blur-my-shell/dash-to-dock" = {
         blur = false;
       };
@@ -255,7 +257,6 @@ with lib.hm.gvariant;
         quarter-tiling-threshold = mkUint32 10;
         top-edge-maximize = true;
         layouts-json = (builtins.readFile ./tile-layouts.json);
-        selected-layouts = [["Horizontal Split" "Vertical Thirds"]];
 
         enable-tiling-system = false;
         inner-gaps = mkUint32 0;
