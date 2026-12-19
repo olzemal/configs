@@ -2,11 +2,11 @@
   description = "My flake";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     unstable.url = "nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -21,21 +21,23 @@
     lib = nixpkgs.lib;
     systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin"];
     overlays = [
-      (final: prev: {
-        nwjs = prev.nwjs.overrideAttrs {  # nwjs fix for betaflight
-          version = "0.84.0";
-          src = prev.fetchurl {
-            url = "https://dl.nwjs.io/v0.84.0/nwjs-v0.84.0-linux-x64.tar.gz";
-            hash = "sha256-VIygMzCPTKzLr47bG1DYy/zj0OxsjGcms0G1BkI/TEI=";
+      (final: prev: let
+        importUnstable = args: import unstable ({
+          localSystem = prev.stdenv.hostPlatform.system;
+          config = {
+            allowUnfree = true;
+            allowUnfreePredicate = (_: true);
           };
-        };
+        } // args);
+      in
+      {
         docker = prev.docker_29;
-        netbird = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).netbird;
-        opencode = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).opencode;
-        codex = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).codex;
-        omp = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).omp;
-        element-desktop = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).element-desktop;
-        gopls = (import unstable {localSystem = prev.stdenv.hostPlatform.system;}).gopls;
+        netbird = (importUnstable {}).netbird;
+        omp = (importUnstable {}).omp;
+        gopls = (importUnstable {}).gopls;
+        element-desktop = (importUnstable {}).element-desktop;
+        teamspeak6-client = (importUnstable {}).teamspeak6-client;
+        betaflight-configurator = (importUnstable {}).betaflight-configurator;
       })
     ];
     pkgsFor = lib.genAttrs systems (system: import nixpkgs {
@@ -107,10 +109,7 @@
                     fpv.enable = true;
                     vcv-rack.enable = true;
                   };
-                  ai = {
-                    opencode.enable = true;
-                    omp.enable = true;
-                  };
+                  ai.omp.enable = true;
                 };
               };
               work = {
@@ -128,17 +127,10 @@
                       autostart = true;
                     };
                     ghostty.enable = true;
-                    teamspeak = {
-                      enable = true;
-                      autostart = false;
-                    };
+                    teamspeak.enable = false; # 404 errors
                     vscode.enable = true;
                   };
-                  ai = {
-                    opencode.enable = true;
-                    codex.enable = true;
-                    omp.enable = true;
-                  };
+                  ai.omp.enable = true;
                 };
               };
             };

@@ -46,10 +46,7 @@ in
       enable = lib.mkEnableOption "element";
       autostart = lib.mkEnableOption "autostart of element";
     };
-    teamspeak = {
-      enable = lib.mkEnableOption "teamspeak";
-      autostart = lib.mkEnableOption "autostart of teamspeak";
-    };
+    teamspeak.enable = lib.mkEnableOption "teamspeak";
   };
 
   config = lib.mkIf config.features.desktopapps.enable {
@@ -62,15 +59,12 @@ in
       inkscape
     ] ++ lib.optionals config.features.desktopapps.gaming.enable [
       discord
-      lutris
       moonlight-qt
       wine64
       winetricks
     ] ++ lib.optionals config.features.desktopapps.teamspeak.enable [
       teamspeak6-client
     ];
-    systemd.user.services.teamspeak6-client = lib.mkIf config.features.desktopapps.teamspeak.autostart
-      (mkAutostart "Teamspeak 6 Client" "${pkgs.teamspeak6-client}/bin/TeamSpeak");
 
     programs.element-desktop.enable = lib.mkIf config.features.desktopapps.element.enable true;
     systemd.user.services.element-desktop = lib.mkIf config.features.desktopapps.element.autostart
@@ -88,7 +82,6 @@ in
       "TeamSpeak.desktop"
     ] ++ lib.optionals config.features.desktopapps.gaming.enable [
       "discord.desktop"
-      "net.lutris.Lutris.desktop"
       "com.moonlight_stream.Moonlight.desktop"
     ]);
   };
